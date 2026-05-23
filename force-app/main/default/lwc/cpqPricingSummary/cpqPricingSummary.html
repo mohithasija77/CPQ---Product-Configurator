@@ -1,0 +1,43 @@
+<template>
+    <div class="summary-card">
+
+        <div class="summary-header">
+            <lightning-icon icon-name="standard:quote" size="small"></lightning-icon>
+            <h3>Quote Summary</h3>
+        </div>
+
+        <div class="summary-category">
+            <span class="label">Category</span>
+            <span class="value">{category}</span>
+        </div>
+
+        <!-- Empty state -->
+        <template if:true={isEmpty}>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:product_catalog" size="medium"></lightning-icon>
+                <p>No products selected yet</p>
+            </div>
+        </template>
+
+        <!-- Line items -->
+        <template if:true={hasItems}>
+            <div class="line-items">
+                <template for:each={lineItems} for:item="item">
+                    <div key={item.productId} class="line-item">
+                        <div class="line-name">
+                            <span class="item-name">{item.name}</span>
+                            <span class="item-qty">x{item.quantity}</span>
+                        </div>
+                        <span class="item-price">{item.formattedLineTotal}</span>
+                    </div>
+                </template>
+            </div>
+
+            <div class="summary-total">
+                <span class="total-label">Total</span>
+                <span class="total-amount">{formattedTotal}</span>
+            </div>
+        </template>
+
+    </div>
+</template>

@@ -1,0 +1,92 @@
+<template>
+    <div class="options-container">
+
+        <div class="options-heading">
+            <h2>Choose your products</h2>
+            <p>Select one or more products to add to your quote</p>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-wrap">
+                <lightning-spinner alternative-text="Loading products" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Validation error -->
+        <template if:true={showValidationError}>
+            <div class="validation-error">
+                <lightning-icon icon-name="utility:warning" variant="warning" size="x-small"></lightning-icon>
+                <span>Please select at least one product before continuing.</span>
+            </div>
+        </template>
+
+        <!-- Product cards -->
+        <template if:true={hasProducts}>
+            <div class="products-grid">
+                <template for:each={productCards} for:item="card">
+                    <div
+                        key={card.productId}
+                        class={card.cardClass}
+                        data-id={card.productId}
+                        onclick={handleProductToggle}
+                    >
+                        <!-- Selected tick -->
+                        <template if:true={card.isSelected}>
+                            <div class="selected-badge">
+                                <lightning-icon icon-name="utility:check" size="xx-small" alternative-text="Selected"></lightning-icon>
+                            </div>
+                        </template>
+
+                        <div class="product-header">
+                            <lightning-icon icon-name="standard:product" size="small"></lightning-icon>
+                            <span class="product-code">{card.productCode}</span>
+                        </div>
+
+                        <h3 class="product-name">{card.name}</h3>
+                        <p class="product-desc">{card.description}</p>
+
+                        <div class="product-footer">
+                            <span class="product-price">{card.formattedPrice}</span>
+                            <span class="price-period">/year</span>
+                        </div>
+
+                        <!-- Quantity spinner (only when selected) -->
+                        <template if:true={card.isSelected}>
+                            <div class="quantity-wrap" onclick={handleQtyClick}>
+                                <lightning-button-icon
+                                    icon-name="utility:dash"
+                                    size="x-small"
+                                    variant="border"
+                                    data-id={card.productId}
+                                    data-action="decrement"
+                                    onclick={handleQuantityChange}
+                                ></lightning-button-icon>
+                                <span class="qty-value">{card.quantity}</span>
+                                <lightning-button-icon
+                                    icon-name="utility:add"
+                                    size="x-small"
+                                    variant="border"
+                                    data-id={card.productId}
+                                    data-action="increment"
+                                    onclick={handleQuantityChange}
+                                ></lightning-button-icon>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <lightning-button label="Back" onclick={handleBack}></lightning-button>
+            <lightning-button
+                label="Review Quote"
+                variant="brand"
+                onclick={handleNext}
+            ></lightning-button>
+        </div>
+
+    </div>
+</template>

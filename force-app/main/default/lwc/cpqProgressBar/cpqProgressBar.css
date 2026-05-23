@@ -1,0 +1,71 @@
+.progress-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1.5rem 0 2rem;
+    position: relative;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 1;
+}
+
+/* Connector lines between circles */
+.step-line {
+    position: absolute;
+    top: 16px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    transition: background-color 0.4s ease;
+}
+.step-line.hidden  { display: none; }
+.step-line.filled  { background-color: #0176D3; }
+.step-line.empty   { background-color: #D8D8D8; }
+
+/* Step circles */
+.step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    z-index: 1;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.step-circle.complete {
+    background-color: #0176D3;
+    color: #FFFFFF;
+    border: 2px solid #0176D3;
+}
+.step-circle.active {
+    background-color: #FFFFFF;
+    color: #0176D3;
+    border: 2px solid #0176D3;
+    box-shadow: 0 0 0 4px rgba(1, 118, 211, 0.15);
+}
+.step-circle.upcoming {
+    background-color: #FFFFFF;
+    color: #706E6B;
+    border: 2px solid #D8D8D8;
+}
+
+/* Labels under circles */
+.step-label {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    text-align: center;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+.step-label.complete { color: #0176D3; font-weight: 500; }
+.step-label.active   { color: #0176D3; font-weight: 700; }
+.step-label.upcoming { color: #A8A8A8; }

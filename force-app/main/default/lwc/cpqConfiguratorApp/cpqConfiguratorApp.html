@@ -1,0 +1,63 @@
+<template>
+    <div class="configurator-shell">
+
+        <div class="shell-header">
+            <h1 class="shell-title">Product Configurator</h1>
+            <p class="shell-subtitle">Build your perfect solution</p>
+        </div>
+
+        <c-cpq-progress-bar
+            current-step={currentStep}
+            steps={stepLabels}
+        ></c-cpq-progress-bar>
+
+        <!-- Step 1: Category -->
+        <template if:true={isStep1}>
+            <c-cpq-category-selector
+                oncategoryselected={handleCategorySelected}
+            ></c-cpq-category-selector>
+        </template>
+
+        <!-- Step 2: Products + Summary -->
+        <template if:true={isStep2}>
+            <div class="step2-layout">
+                <div class="options-panel">
+                    <c-cpq-product-options
+                        products={availableProducts}
+                        is-loading={isLoadingProducts}
+                        onselectionchanged={handleSelectionChanged}
+                        onbackclicked={handlePrevStep}
+                        onnextclicked={handleNextStep}
+                    ></c-cpq-product-options>
+                </div>
+                <div class="summary-panel">
+                    <c-cpq-pricing-summary
+                        selected-items={selectedProducts}
+                        category={selectedCategory}
+                    ></c-cpq-pricing-summary>
+                </div>
+            </div>
+        </template>
+
+        <!-- Step 3: Quote Review -->
+        <template if:true={isStep3}>
+            <c-cpq-quote-review
+                selected-items={selectedProducts}
+                category={selectedCategory}
+                onbackclicked={handlePrevStep}
+                onquotegenerated={handleQuoteGenerated}
+                onquoteerror={handleQuoteError}
+            ></c-cpq-quote-review>
+        </template>
+
+        <!-- Step 4: Confirmation -->
+        <template if:true={isStep4}>
+            <c-cpq-confirmation
+                quote-id={quoteId}
+                total-price={totalPrice}
+                onstartover={handleReset}
+            ></c-cpq-confirmation>
+        </template>
+
+    </div>
+</template>

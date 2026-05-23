@@ -1,0 +1,86 @@
+<template>
+    <div class="review-container">
+
+        <div class="review-heading">
+            <h2>Review your quote</h2>
+            <p>Confirm your selections and link to an opportunity</p>
+        </div>
+
+        <div class="review-body">
+
+            <!-- Left: line items -->
+            <div class="review-items">
+                <h3 class="section-title">Selected Products</h3>
+                <div class="items-table">
+                    <div class="table-header">
+                        <span>Product</span>
+                        <span>Qty</span>
+                        <span>Unit Price</span>
+                        <span>Total</span>
+                    </div>
+                    <template for:each={reviewItems} for:item="item">
+                        <div key={item.productId} class="table-row">
+                            <span class="product-name">{item.name}</span>
+                            <span>{item.quantity}</span>
+                            <span>{item.formattedUnitPrice}</span>
+                            <span class="line-total">{item.formattedLineTotal}</span>
+                        </div>
+                    </template>
+                    <div class="table-footer">
+                        <span>Grand Total</span>
+                        <span></span><span></span>
+                        <span class="grand-total">{formattedTotal}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: opportunity picker -->
+            <div class="review-config">
+                <h3 class="section-title">Link to Opportunity</h3>
+                <lightning-combobox
+                    label="Opportunity"
+                    placeholder="Select an opportunity"
+                    value={selectedOpportunityId}
+                    options={opportunityOptions}
+                    onchange={handleOpportunityChange}
+                    required
+                ></lightning-combobox>
+
+                <template if:true={showOppError}>
+                    <p class="error-text">Please select an opportunity to continue.</p>
+                </template>
+
+                <div class="quote-meta">
+                    <div class="meta-row">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">{category}</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Products</span>
+                        <span class="meta-value">{selectedItems.length}</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Status</span>
+                        <span class="meta-value status-badge">Draft</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Expiry</span>
+                        <span class="meta-value">30 days from today</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="nav-buttons">
+            <lightning-button label="Back" onclick={handleBack}></lightning-button>
+            <lightning-button
+                label={generateLabel}
+                variant="brand"
+                onclick={handleGenerateQuote}
+                disabled={isGenerating}
+            ></lightning-button>
+        </div>
+
+    </div>
+</template>

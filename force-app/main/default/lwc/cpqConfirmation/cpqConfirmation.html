@@ -1,0 +1,43 @@
+<template>
+    <div class="confirm-container">
+
+        <div class="success-icon">
+            <lightning-icon
+                icon-name="action:approval"
+                size="large"
+                alternative-text="Success"
+            ></lightning-icon>
+        </div>
+
+        <h2 class="confirm-title">Quote Generated Successfully!</h2>
+        <p class="confirm-subtitle">Your quote has been created and linked to the opportunity.</p>
+
+        <div class="confirm-details">
+            <div class="detail-row">
+                <span class="detail-label">Quote ID</span>
+                <span class="detail-value">{quoteId}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <span class="detail-value status-badge">Draft</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Total</span>
+                <span class="detail-value total-value">{formattedTotal}</span>
+            </div>
+        </div>
+
+        <div class="confirm-actions">
+            <lightning-button
+                label="View Quote"
+                variant="brand"
+                onclick={handleViewQuote}
+            ></lightning-button>
+            <lightning-button
+                label="Configure Another"
+                onclick={handleStartOver}
+            ></lightning-button>
+        </div>
+
+    </div>
+</template>

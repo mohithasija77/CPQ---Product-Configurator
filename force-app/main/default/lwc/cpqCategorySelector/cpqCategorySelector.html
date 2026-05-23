@@ -1,0 +1,56 @@
+<template>
+    <div class="category-container">
+
+        <div class="category-heading">
+            <h2>What are you looking for?</h2>
+            <p>Select a category to get started</p>
+        </div>
+
+        <!-- Loading state -->
+        <template if:true={isLoading}>
+            <div class="loading-wrap">
+                <lightning-spinner
+                    alternative-text="Loading categories"
+                    size="medium"
+                ></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template if:true={hasError}>
+            <div class="error-wrap">
+                <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+                <p>{errorMessage}</p>
+            </div>
+        </template>
+
+        <!-- Category cards grid -->
+        <template if:true={hasCategories}>
+            <div class="cards-grid">
+                <template for:each={categoryCards} for:item="card">
+                    <div
+                        key={card.family}
+                        class={card.cardClass}
+                        data-family={card.family}
+                        onclick={handleCardClick}
+                    >
+                        <div class="card-icon">
+                            <lightning-icon
+                                icon-name={card.icon}
+                                size="large"
+                                alternative-text={card.family}
+                            ></lightning-icon>
+                        </div>
+                        <h3 class="card-title">{card.family}</h3>
+                        <p class="card-subtitle">{card.subtitle}</p>
+                        <div class="card-footer">
+                            <span class="product-count">{card.productCount} products</span>
+                            <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+    </div>
+</template>

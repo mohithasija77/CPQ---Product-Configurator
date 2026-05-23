@@ -1,0 +1,29 @@
+<template>
+    <div class="progress-wrapper">
+        <template for:each={stepsWithState} for:item="step">
+            <div key={step.number} class="step-item">
+
+                <!-- Connector line (hidden for first step) -->
+                <div class={step.lineClass}></div>
+
+                <!-- Circle -->
+                <div class={step.circleClass}>
+                    <template if:true={step.isComplete}>
+                        <lightning-icon
+                            icon-name="utility:check"
+                            size="xx-small"
+                            alternative-text="Complete"
+                        ></lightning-icon>
+                    </template>
+                    <template if:false={step.isComplete}>
+                        <span>{step.number}</span>
+                    </template>
+                </div>
+
+                <!-- Label -->
+                <span class={step.labelClass}>{step.label}</span>
+
+            </div>
+        </template>
+    </div>
+</template>
